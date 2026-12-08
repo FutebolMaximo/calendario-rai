@@ -4,7 +4,6 @@ import PublicacaoFields from './PublicacaoFields'
 import JogoFields from './JogoFields'
 import InstagramFields from './InstagramFields'
 import {
-  CATEGORIES,
   EVENT_TYPES,
   EVENT_TYPE_OPTIONS,
   FORMATS,
@@ -30,8 +29,6 @@ function buildForm(event, presetDate, blankTime) {
   return {
     type: event?.type ?? EVENT_TYPES.PUBLICACAO,
     title: event?.title ?? '',
-    owner: event?.owner ?? OWNERS.JOAO,
-    category: event?.category ?? CATEGORIES[0],
     format: event?.format ?? FORMATS.LONG_FORM,
     version: event?.version ?? VERSIONS.V1,
     priority: isGamePriority(event),
@@ -58,7 +55,6 @@ function toPayload(form, event) {
       type: EVENT_TYPES.JOGO,
       title: form.title,
       owner: null,
-      category: null,
       format: null,
       version: null,
       priority: form.priority,
@@ -75,8 +71,7 @@ function toPayload(form, event) {
     return {
       type: EVENT_TYPES.INSTAGRAM,
       title: form.title,
-      owner: form.owner,
-      category: null,
+      owner: OWNERS.RAI,
       format: null,
       version: form.version,
       priority: false,
@@ -92,8 +87,7 @@ function toPayload(form, event) {
   return {
     type: EVENT_TYPES.PUBLICACAO,
     title: form.title,
-    owner: form.owner,
-    category: form.category,
+    owner: OWNERS.RAI,
     format: form.format,
     version: null,
     priority: false,

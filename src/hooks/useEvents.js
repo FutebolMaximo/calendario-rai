@@ -16,6 +16,7 @@ import {
   DEFAULT_PUBLISH_STATUS,
   EVENT_TYPES,
   PUBLISH_STATUS_CYCLE,
+  OWNERS,
   isGamePriority,
 } from '../lib/constants'
 
@@ -32,7 +33,6 @@ function mapEvent(id, data) {
     type: data.type ?? EVENT_TYPES.PUBLICACAO,
     title: data.title ?? '',
     owner: data.owner ?? null,
-    category: data.category ?? null,
     format: data.format ?? null,
     version: data.version ?? null,
     priority: isGamePriority(data),
@@ -51,8 +51,7 @@ function payloadFromInput(input) {
   return {
     type: input.type,
     title: input.title?.trim() ?? '',
-    owner: input.owner ?? null,
-    category: input.category ?? null,
+    owner: input.owner ?? OWNERS.RAI,
     format: input.format ?? null,
     version: input.version ?? null,
     highlightType: null,

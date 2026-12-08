@@ -11,7 +11,7 @@ import {
   FORMAT_OPTIONS,
   GAME_CATEGORY_OPTIONS,
 } from './lib/constants'
-import { ALL_CREATORS, filterEvents } from './lib/filters'
+import { filterEvents } from './lib/filters'
 
 const ALL_TYPES = EVENT_TYPE_OPTIONS.map((option) => option.value)
 const ALL_FORMATS = FORMAT_OPTIONS.map((option) => option.value)
@@ -38,7 +38,6 @@ export default function App() {
   const [view, setView] = useState('dayGridWeek')
   const [currentDate, setCurrentDate] = useState(() => new Date())
   const [displayedMonth, setDisplayedMonth] = useState(() => new Date())
-  const [selectedCreators, setSelectedCreators] = useState(ALL_CREATORS)
   const [selectedTypes, setSelectedTypes] = useState([EVENT_TYPES.PUBLICACAO])
   const [selectedFormats, setSelectedFormats] = useState(ALL_FORMATS)
   const [selectedGameCategories, setSelectedGameCategories] =
@@ -48,23 +47,17 @@ export default function App() {
   const visibleEvents = useMemo(
     () =>
       filterEvents(events, {
-        creators: selectedCreators,
         types: selectedTypes,
         formats: selectedFormats,
         gameCategories: selectedGameCategories,
       }),
-    [events, selectedCreators, selectedTypes, selectedFormats, selectedGameCategories],
+    [events, selectedTypes, selectedFormats, selectedGameCategories],
   )
 
   const filters = {
-    selectedCreators,
     selectedTypes,
     selectedFormats,
     selectedGameCategories,
-    onToggleCreator: (value) =>
-      setSelectedCreators((current) => toggleValue(current, value)),
-    // "Todos" marca ou desmarca os três criadores de uma vez.
-    onToggleAllCreators: (checked) => setSelectedCreators(checked ? ALL_CREATORS : []),
     onToggleAllTypes: (checked) => {
       setSelectedTypes(checked ? ALL_TYPES : [])
       // Publicações é a agenda-mãe: ligá-la repõe os formatos; desligá-la fecha-os.

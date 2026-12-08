@@ -19,11 +19,13 @@ export default function TopBar({
     <header className="flex h-16 shrink-0 items-center gap-3 border-b border-slate-200 px-3 md:px-4">
       <div className="flex items-center gap-2 pr-2">
         <img
-          src={`${import.meta.env.BASE_URL}favicon.png`}
-          alt="Futebol Máximo"
-          className="h-10 w-10 rounded-lg object-contain"
+          src={`${import.meta.env.BASE_URL}rai.jpg`}
+          alt="Rai Monteiro"
+          className="h-10 w-10 rounded-full object-cover"
         />
-        <span className="hidden text-xl text-slate-700 sm:inline">Calendário</span>
+        <span className="hidden text-lg font-semibold tracking-wide text-slate-700 sm:inline">
+          RAI MONTEIRO
+        </span>
       </div>
 
       <button

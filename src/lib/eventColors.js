@@ -1,4 +1,4 @@
-import { EVENT_COLORS, EVENT_TYPES, FORMATS, OWNERS } from './constants'
+import { EVENT_COLORS, EVENT_TYPES, FORMATS } from './constants'
 
 export function getEventColor(event) {
   if (!event) return EVENT_COLORS.fallback
@@ -7,15 +7,15 @@ export function getEventColor(event) {
     return EVENT_COLORS.jogo
   }
 
-  if (event.format === FORMATS.LIVE || event.owner === OWNERS.TODOS) {
-    return EVENT_COLORS.liveOrTodos
+  if (event.format === FORMATS.LIVE) {
+    return EVENT_COLORS.live
   }
 
-  return EVENT_COLORS[event.owner] ?? EVENT_COLORS.fallback
+  return EVENT_COLORS.publicacao
 }
 
 const DARK_TEXT_BACKGROUNDS = new Set([
-  EVENT_COLORS.liveOrTodos,
+  EVENT_COLORS.live,
   EVENT_COLORS.jogoPrioridade,
 ])
 

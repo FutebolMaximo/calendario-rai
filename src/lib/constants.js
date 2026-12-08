@@ -7,43 +7,13 @@ export const EVENT_TYPES = {
 export const EVENT_TYPE_OPTIONS = [
   { value: EVENT_TYPES.PUBLICACAO, label: 'Publicação' },
   { value: EVENT_TYPES.JOGO, label: 'Jogo' },
-  { value: EVENT_TYPES.INSTAGRAM, label: 'Instagram' },
+  { value: EVENT_TYPES.INSTAGRAM, label: 'Reels teste' },
 ]
 
+/** Calendário pessoal do Rai: todo o conteúdo pertence ao mesmo criador. */
 export const OWNERS = {
-  JOAO: 'Joao',
-  FELIPE: 'Felipe',
   RAI: 'Rai',
-  TODOS: 'Todos',
 }
-
-export const OWNER_OPTIONS = [
-  { value: OWNERS.JOAO, label: 'João' },
-  { value: OWNERS.FELIPE, label: 'Felipe' },
-  { value: OWNERS.RAI, label: 'Rai' },
-  { value: OWNERS.TODOS, label: 'Todos' },
-]
-
-/** Criadores individuais (sem "Todos"), usados nos filtros laterais. */
-export const CREATOR_OPTIONS = OWNER_OPTIONS.filter(
-  (option) => option.value !== OWNERS.TODOS,
-)
-
-export const CATEGORIES = [
-  'COMO JOGA',
-  'COMO SER JOGADOR',
-  'CORTE',
-  'EXPLICANDO',
-  'FUTEBOL INVISÍVEL',
-  'FUTEBOL NO MUNDO',
-  'HISTÓRIA',
-  'JOGO',
-  'JOGOS HISTÓRICOS',
-  'SELEÇÃO BRASILEIRA',
-  'TÁTICAS DE FUTEBOL',
-  'TREINADORES DE FUTEBOL',
-  'UNIVERSO',
-]
 
 export const FORMATS = {
   LONG_FORM: 'Long form',
@@ -146,10 +116,9 @@ export const EVENT_COLORS = {
   jogo: '#16a34a',
   jogoPrioridade: '#eab308',
   instagram: '#EF4444',
-  liveOrTodos: '#eab308',
-  Joao: '#2563eb',
-  Felipe: '#6b7280',
-  Rai: '#ea580c',
+  publicacao: '#ea580c',
+  live: '#eab308',
+  reelsHeader: '#ea580c',
   fallback: '#64748b',
 }
 

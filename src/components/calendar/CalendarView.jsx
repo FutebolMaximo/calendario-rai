@@ -12,7 +12,6 @@ import {
   EVENT_TYPES,
   FORMAT_OPTIONS,
   FORMATS,
-  OWNER_OPTIONS,
   OWNERS,
   PLATFORMS,
   PUBLISH_DOT_OPTIONS,
@@ -25,10 +24,6 @@ const PUBLISH_DOT_ATTR = 'data-publish-dot'
 
 const FORMAT_LABELS = Object.fromEntries(
   FORMAT_OPTIONS.map((option) => [option.value, option.label]),
-)
-
-const OWNER_LABELS = Object.fromEntries(
-  OWNER_OPTIONS.map((option) => [option.value, option.label]),
 )
 
 const INSTAGRAM_TEXT = '#ffffff'
@@ -146,11 +141,6 @@ function sameDayVisualEnd(start) {
 
   const shortEnd = new Date(start.getTime() + 60 * 1000)
   return shortEnd.getTime() < endOfDay.getTime() ? shortEnd : endOfDay
-}
-
-function creatorHeaderColor(owner) {
-  if (owner === OWNERS.TODOS) return EVENT_COLORS.liveOrTodos
-  return EVENT_COLORS[owner] ?? EVENT_COLORS.fallback
 }
 
 function toInstagramEvent(event) {
@@ -302,10 +292,9 @@ function GameGroupContent({ timeLabel, games }) {
 }
 
 function InstagramContent({ event, timeLabel, onCyclePublishStatus }) {
-  const { description, owner, publishStatus, version } = event.extendedProps
-  const headerColor = creatorHeaderColor(owner)
+  const { description, publishStatus, version } = event.extendedProps
+  const headerColor = EVENT_COLORS.reelsHeader
   const headerText = getEventTextColor(headerColor)
-  const ownerLabel = OWNER_LABELS[owner] ?? owner
   const showNotes = hasNotes(description)
 
   return (
@@ -322,7 +311,6 @@ function InstagramContent({ event, timeLabel, onCyclePublishStatus }) {
         <span className="whitespace-nowrap">
           {timeLabel}
           {version ? ` - ${version}` : ''}
-          {ownerLabel ? ` - ${ownerLabel}` : ''}
         </span>
         {showNotes && <NotesIcon />}
       </div>
@@ -332,7 +320,7 @@ function InstagramContent({ event, timeLabel, onCyclePublishStatus }) {
 }
 
 function PublicacaoContent({ event, timeLabel, onCyclePublishStatus }) {
-  const { category, description, format: eventFormat, publishStatus } = event.extendedProps
+  const { description, format: eventFormat, publishStatus } = event.extendedProps
   const formatLabel = FORMAT_LABELS[eventFormat] ?? eventFormat
   const showNotes = hasNotes(description)
 
@@ -359,7 +347,6 @@ function PublicacaoContent({ event, timeLabel, onCyclePublishStatus }) {
         )}
         {!formatLabel && showNotes && <NotesIcon />}
       </div>
-      {category && <span className="text-[10px] font-bold">{category}</span>}
       <span className="pl-1 text-[11px] font-normal whitespace-normal">{event.title}</span>
     </div>
   )
@@ -436,8 +423,7 @@ export default function CalendarView({
     return {
       type: source.type,
       title: source.title,
-      owner: source.owner ?? null,
-      category: source.category ?? null,
+      owner: source.owner ?? OWNERS.RAI,
       format: source.format ?? null,
       version: source.version ?? null,
       priority: source.priority === true,

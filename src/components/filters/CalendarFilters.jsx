@@ -1,16 +1,13 @@
 import {
-  CREATOR_OPTIONS,
-  EVENT_COLORS,
   EVENT_TYPE_OPTIONS,
   FORMAT_OPTIONS,
   GAME_CATEGORY_OPTIONS,
 } from '../../lib/constants'
-import { areAllCreatorsSelected } from '../../lib/filters'
 
 const TYPE_LABELS = {
   publicacao: 'Publicações',
   jogo: 'Jogos',
-  instagram: 'Instagram',
+  instagram: 'Reels teste',
 }
 
 const TYPE_OPTIONS = EVENT_TYPE_OPTIONS.map((option) => ({
@@ -63,12 +60,9 @@ function FilterGroup({ title, allChecked, onToggleAll, children }) {
 }
 
 export default function CalendarFilters({
-  selectedCreators,
   selectedTypes,
   selectedFormats,
   selectedGameCategories,
-  onToggleCreator,
-  onToggleAllCreators,
   onToggleAllTypes,
   onToggleType,
   onToggleAllFormats,
@@ -76,7 +70,6 @@ export default function CalendarFilters({
   onToggleAllGameCategories,
   onToggleGameCategory,
 }) {
-  const allCreators = areAllCreatorsSelected(selectedCreators)
   const allTypes = TYPE_OPTIONS.every((option) => selectedTypes.includes(option.value))
   const allFormats = FORMAT_OPTIONS.every((option) => selectedFormats.includes(option.value))
   const allGameCategories = GAME_CATEGORY_OPTIONS.every((option) =>
@@ -85,22 +78,6 @@ export default function CalendarFilters({
 
   return (
     <div className="space-y-5 px-4 pt-4">
-      <FilterGroup
-        title="Criador"
-        allChecked={allCreators}
-        onToggleAll={onToggleAllCreators}
-      >
-        {CREATOR_OPTIONS.map((option) => (
-          <FilterCheckbox
-            key={option.value}
-            label={option.label}
-            color={EVENT_COLORS[option.value]}
-            checked={selectedCreators.includes(option.value)}
-            onChange={() => onToggleCreator(option.value)}
-          />
-        ))}
-      </FilterGroup>
-
       <FilterGroup title="Tipo" allChecked={allTypes} onToggleAll={onToggleAllTypes}>
         {TYPE_OPTIONS.map((option) => (
           <FilterCheckbox

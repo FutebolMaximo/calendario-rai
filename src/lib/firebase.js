@@ -13,4 +13,4 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig)
 
 export const db = getFirestore(app)
-export const EVENTS_COLLECTION = 'events'
+export const EVENTS_COLLECTION = 'events-rai'
