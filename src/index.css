@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+.calendar-shell .fc {
+  height: 100%;
+  font-family: inherit;
+}
+
+.calendar-shell .fc-theme-standard td,
+.calendar-shell .fc-theme-standard th,
+.calendar-shell .fc-theme-standard .fc-scrollgrid {
+  border-color: #e2e8f0;
+}
+
+.calendar-shell .fc-col-header-cell-cushion {
+  padding: 8px 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.calendar-shell .fc-event {
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  height: auto !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  margin-bottom: 4px;
+}
+
+.calendar-shell .fc-event .fc-event-main,
+.calendar-shell .fc-event .fc-event-title,
+.calendar-shell .fc-event .fc-event-main-frame {
+  height: auto !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset;
+}
+
+.calendar-shell .fc-daygrid-event {
+  display: block;
+  height: auto !important;
+  min-height: 0;
+  white-space: normal !important;
+  overflow: visible !important;
+}
+
+.calendar-shell .fc-daygrid-block-event .fc-event-main {
+  padding: 0;
+  overflow: visible !important;
+  white-space: normal !important;
+}
+
+.calendar-shell .fc-daygrid-day-events {
+  margin-top: 2px;
+}
+
+.calendar-shell .fc-daygrid-event-harness {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.calendar-shell .fc-daygrid-day-frame {
+  min-height: 100%;
+}
+
+.calendar-shell .fc-timegrid-now-indicator-line {
+  border-color: #ea4335;
+}
+
+.calendar-shell .fc-timegrid-now-indicator-arrow {
+  border-color: #ea4335;
+  border-top-color: #ea4335;
+}
